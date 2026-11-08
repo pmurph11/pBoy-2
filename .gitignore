@@ -5,3 +5,7 @@ roms/*
 !roms/dmg0_boot.bin
 baseline.txt
 after.txt
+.venv/
+.venv/
+boot animation screens/
+frame_*.png
