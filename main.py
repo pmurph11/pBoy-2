@@ -1,9 +1,17 @@
 from cpu import Registers
 from mem import load_rom, fetch_opcode, serial_output
 from decode import decode, service_interrupts
+from display import open_window, show_frame
 from ppu import save_png, save_gif, frame_to_image, render_background, print_sprites, render_sprites
+import sys
+
 
 TIMA_PERIODS = [1024, 16, 64, 256]
+
+use_window = "--window" in sys.argv
+if use_window:
+    window = open_window(160, 144)
+
 
 def main():
 
