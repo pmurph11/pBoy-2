@@ -87,11 +87,11 @@ def main():
                     mem[0xFF05] = (mem[0xFF05] + 1) & 0xFF
 
         if boot_rom_active and mem[0xFF50] != 0x00:
-            save_gif(boot_frames, "boot.gif")
+            save_gif(boot_frames, "screens/boot.gif")
             print("Boot ROM handover complete. Restoring first 256 bytes of cartridge ROM.")
             mem[0x0000:0x0100] = first_256_bytes  
             frame = render_background(mem)
-            save_png(frame, "logo.png")
+            save_png(frame, "screens/logo.png")
             boot_rom_active = False
         prefix = "CB " if opcode == 0xCB else ""
 
@@ -108,7 +108,7 @@ def main():
 
     frame = render_background(mem)
     render_sprites(mem, frame)
-    save_png(frame, "tetris.png")    
+    save_png(frame, "screens/tetris.png")    
     print("SERIAL OUTPUT:", "".join(serial_output))
     print(f"Stopped after {count} instructions at PC {reg.pc:04X}")
     print(f"Total cycles executed: {total_cycles}")
