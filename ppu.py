@@ -109,7 +109,14 @@ def render_sprites(mem, frame):
                 px = spr_x + col
                 py = spr_y + row
                 if 0 <= px < 160 and 0 <= py < 144:
-                    value = tile_pixel(mem, 0x8000 + tile_num * 16, row, col)
+                    tile_row = row
+                    tile_col = col
+                    if flags & 0x40:  # Horizontal flip
+                        tile_col = 7 - col
+                    if flags & 0x80:  # Vertical flip
+                        tile_row = 7 - row
+
+                    value = tile_pixel(mem, 0x8000 + tile_num * 16, tile_row, tile_col)
                     if value != 0:  # Only draw non-zero pixels
                         shade = (palette >> (value * 2)) & 0b11
                         frame[py][px] = shade
