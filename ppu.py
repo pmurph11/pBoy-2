@@ -104,9 +104,9 @@ def render_sprites(mem, frame):
                 py = spr_y + row
                 if 0 <= px < 160 and 0 <= py < 144:
                     value = tile_pixel(mem, 0x8000 + tile_num * 16, row, col)
-                    # if value != 0:  # Only draw non-zero pixels
-                    frame[py][px] = value
-
+                    if value != 0:  # Only draw non-zero pixels
+                        frame[py][px] = value
+                        
 def render_background(mem):
     if (mem[0xFF40] & 0x80) == 0:
         return [[0 for _ in range(160)] for _ in range(144)]
