@@ -111,9 +111,9 @@ def render_sprites(mem, frame):
                 if 0 <= px < 160 and 0 <= py < 144:
                     tile_row = row
                     tile_col = col
-                    if flags & 0x40:  # Horizontal flip
+                    if flags & 0x20:  # Horizontal flip
                         tile_col = 7 - col
-                    if flags & 0x80:  # Vertical flip
+                    if flags & 0x40:  # Vertical flip
                         tile_row = 7 - row
 
                     value = tile_pixel(mem, 0x8000 + tile_num * 16, tile_row, tile_col)
