@@ -77,6 +77,9 @@ def print_tile(mem, tile_addr):
         print()
 
 def render_background(mem):
+    if (mem[0xFF40] & 0x80) == 0:
+        return [[0 for _ in range(160)] for _ in range(144)]
+    
     bgp = mem[0xFF47]
 
     grid = []
