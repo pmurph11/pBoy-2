@@ -14,6 +14,9 @@ def fetch_byte(mem, reg):
     return byte
 
 def write_byte(mem, addr, val):
+    if addr < 0x8000:
+        return  # Ignore writes to ROM area
+    
     mem[addr] = val
 
     if addr == 0xFF02 and (val & 0x80):
