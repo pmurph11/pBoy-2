@@ -26,9 +26,9 @@ def write_byte(mem, addr, val):
     
     if addr == 0xFF00:
         mem[0xFF00] = val | 0x0F
-
-    if addr == 0xFF04:
-        mem[0xFF04] = 0
+    if addr == 0xFF46:
+        src = val << 8
+        mem[0xFE00: 0xFE00 + 160] = mem[src:src + 160]
     if debug:
         print(f"    write_byte @ {addr:04X} <- {val:02X}")
 
