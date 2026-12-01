@@ -1,7 +1,7 @@
 from cpu import Registers
 from mem import load_rom, fetch_opcode, serial_output
 from decode import decode, service_interrupts
-from display import open_window, show_frame
+from display import open_window, show_frame, handle_events
 from ppu import save_png, save_gif, frame_to_image, render_background, print_sprites, render_sprites
 import sys
 
@@ -40,7 +40,7 @@ def main():
     boot_rom_active = True
     total_cycles = 0
     tima_cycles = 0
-    boot_frames = []
+    all_frames = []
 
     while running:
 
@@ -74,8 +74,16 @@ def main():
             if ly == 144:
                 mem[0xFF0F] |= 0x01
                 if boot_rom_active:
-                    img = frame_to_image(render_background(mem))
-                    boot_frames.append(img)
+                    frame = render_background(mem)
+                    render_sprites(mem, frame)
+                    all_frames.append(frame_to_image(frame))
+
+                if use_window:
+                    frame = render_background(mem)
+                    render_sprites(mem, frame)
+                    show_frame(window, frame)
+                    running = handle_events()
+
 
 
         div_cycles += cycles
@@ -95,7 +103,6 @@ def main():
                     mem[0xFF05] = (mem[0xFF05] + 1) & 0xFF
 
         if boot_rom_active and mem[0xFF50] != 0x00:
-            save_gif(boot_frames, "screens/boot.gif")
             print("Boot ROM handover complete. Restoring first 256 bytes of cartridge ROM.")
             mem[0x0000:0x0100] = first_256_bytes  
             frame = render_background(mem)
@@ -116,6 +123,7 @@ def main():
 
     frame = render_background(mem)
     render_sprites(mem, frame)
+    save_gif(all_frames, "screens/boot_to_tetris.gif")
     save_png(frame, "screens/tetris.png")    
     print("SERIAL OUTPUT:", "".join(serial_output))
     print(f"Stopped after {count} instructions at PC {reg.pc:04X}")

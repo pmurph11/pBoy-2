@@ -20,6 +20,12 @@ def show_frame(window, frame):
     window.blit(scaled, (0, 0))
     pygame.display.flip()
 
+def handle_events():
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            return False
+    return True
+
 if __name__ == "__main__":
     window = open_window(160, 144)
     test = [[(x // 40) for x in range(160)] for y in range(144)]
