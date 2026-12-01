@@ -10,8 +10,8 @@ def main():
     debug = False   # Set for debugging
     
     reg = Registers()
-    boot_rom_path = "roms/dmg_boot.bin"
-    cartridge_path = "roms/gb-test-roms-master/cpu_instrs/individual/02-interrupts.gb" # Passes 01, 02, 03, 04, 05, 06, 07, 08, 09, 10 and 11
+    boot_rom_path = "roms/dmg_boot.bin" # Boot ROM path
+    cartridge_path = "roms/tetris.gb" # Tetris ROM path
     rom_data = load_rom(cartridge_path)
     boot_rom_data = load_rom(boot_rom_path)
 
@@ -106,6 +106,7 @@ def main():
         if count >= 10000000:
             running = False
 
+    save_png(render_background(mem), "tetris.png")
     print("SERIAL OUTPUT:", "".join(serial_output))
     print(f"Stopped after {count} instructions at PC {reg.pc:04X}")
     print(f"Total cycles executed: {total_cycles}")
