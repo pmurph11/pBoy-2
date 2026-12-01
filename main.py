@@ -103,7 +103,7 @@ def main():
         if debug:
             print(f"PC: {addr:04X}, Opcode: {prefix}{display_opcode:02X}, Registers: {reg}")
         count += 1
-        if count >= 10000000:
+        if count >= 8000000:
             running = False
 
     frame = render_background(mem)

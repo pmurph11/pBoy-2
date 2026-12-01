@@ -97,6 +97,12 @@ def render_sprites(mem, frame):
         spr_y = mem[base] - 16
         spr_x = mem[base + 1] - 8
         tile_num = mem[base + 2]
+        flags = mem[base + 3]
+
+        if flags & 0x10:
+            palette = mem[0xFF49]
+        else:
+            palette = mem[0xFF48]
 
         for row in range(8):   
             for col in range(8):
@@ -105,7 +111,8 @@ def render_sprites(mem, frame):
                 if 0 <= px < 160 and 0 <= py < 144:
                     value = tile_pixel(mem, 0x8000 + tile_num * 16, row, col)
                     if value != 0:  # Only draw non-zero pixels
-                        frame[py][px] = value
+                        shade = (palette >> (value * 2)) & 0b11
+                        frame[py][px] = shade
                         
 def render_background(mem):
     if (mem[0xFF40] & 0x80) == 0:
