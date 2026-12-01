@@ -1,7 +1,7 @@
 from cpu import Registers
 from mem import load_rom, fetch_opcode, serial_output
 from decode import decode, service_interrupts
-from ppu import save_png, save_gif, frame_to_image, render_background
+from ppu import save_png, save_gif, frame_to_image, render_background, print_sprites, render_sprites
 
 TIMA_PERIODS = [1024, 16, 64, 256]
 
@@ -106,7 +106,9 @@ def main():
         if count >= 10000000:
             running = False
 
-    save_png(render_background(mem), "tetris.png")
+    frame = render_background(mem)
+    render_sprites(mem, frame)
+    save_png(frame, "tetris.png")    
     print("SERIAL OUTPUT:", "".join(serial_output))
     print(f"Stopped after {count} instructions at PC {reg.pc:04X}")
     print(f"Total cycles executed: {total_cycles}")

@@ -76,6 +76,37 @@ def print_tile(mem, tile_addr):
                 print(".", end="")
         print()
 
+def print_sprites(mem):
+    for n in range(40):
+        base = 0xFE00 + n * 4
+        if mem[base] == 0:
+            continue  # Skip sprites with Y=0 (not visible)
+
+        spr_y = mem[base] - 16
+        spr_x = mem[base + 1] - 8
+        tile_num = mem[base + 2]
+        flags = mem[base + 3]
+        print(f"Sprite {n}: X={spr_x}, Y={spr_y}, Tile={tile_num}, Flags={flags:08b}")
+
+def render_sprites(mem, frame):
+    for n in range(40):
+        base = 0xFE00 + n * 4
+        if mem[base] == 0:
+            continue  # Skip sprites with Y=0 (not visible)
+
+        spr_y = mem[base] - 16
+        spr_x = mem[base + 1] - 8
+        tile_num = mem[base + 2]
+
+        for row in range(8):   
+            for col in range(8):
+                px = spr_x + col
+                py = spr_y + row
+                if 0 <= px < 160 and 0 <= py < 144:
+                    value = tile_pixel(mem, 0x8000 + tile_num * 16, row, col)
+                    # if value != 0:  # Only draw non-zero pixels
+                    frame[py][px] = value
+
 def render_background(mem):
     if (mem[0xFF40] & 0x80) == 0:
         return [[0 for _ in range(160)] for _ in range(144)]
