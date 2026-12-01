@@ -16,11 +16,14 @@ def main():
     boot_rom_data = load_rom(boot_rom_path)
 
     mem = bytearray(0x10000)  # 64KB of memory
-
+    mem[0xFF00] == 0xFF  # Set default value for joypad register
+    
     mem[0x0000:0x0000 + len(rom_data)] = rom_data
-    # Store first 256 bytes of ROM and set aside for boot ROM
-    first_256_bytes = mem[0x0000:0x0100]
+
+    first_256_bytes = mem[0x0000:0x0100]        # Store first 256 bytes of ROM and set aside for boot ROM
+
     mem[0x0000:0x0100] = boot_rom_data
+
     count = 0
     running = True
     line_cycles = 0
