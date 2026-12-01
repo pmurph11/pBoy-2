@@ -19,6 +19,8 @@ def write_byte(mem, addr, val):
     
     mem[addr] = val
 
+    if addr == 0xFF04:
+        mem[0xFF04] = 0
 
     if addr == 0xFF02 and (val & 0x80):
         serial_output.append(chr(mem[0xFF01]))
