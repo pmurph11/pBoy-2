@@ -73,10 +73,9 @@ def main():
             mem[0xFF44] = ly  # Update LY register
             if ly == 144:
                 mem[0xFF0F] |= 0x01
-                if boot_rom_active:
-                    frame = render_background(mem)
-                    render_sprites(mem, frame)
-                    all_frames.append(frame_to_image(frame))
+                frame = render_background(mem)
+                render_sprites(mem, frame)
+                all_frames.append(frame_to_image(frame))
 
                 if use_window:
                     frame = render_background(mem)
