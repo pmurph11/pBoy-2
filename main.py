@@ -46,7 +46,13 @@ def main():
                 reg.ime_pending = False 
         cycles += interrupt_cycles
         total_cycles += cycles
-        line_cycles += cycles
+
+        if mem[0xFF40] & 0x80:
+            line_cycles += cycles
+        else:
+            ly = 0
+            line_cycles = 0
+            mem[0xFF44] = 0  # Update LY register
 
         if line_cycles >= 456:
             line_cycles -= 456
