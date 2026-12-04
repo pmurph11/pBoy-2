@@ -1,3 +1,7 @@
+from config import update_joypad
+
+
+
 def load_rom(path):
     with open(path, 'rb') as f:
         data = f.read()
@@ -25,7 +29,7 @@ def write_byte(mem, addr, val):
         serial_output.append(chr(mem[0xFF01]))
         mem[0xFF02] = val & 0x7F   # clear bit 7 = transfer finished
     if addr == 0xFF00:
-        mem[0xFF00] = val | 0x0F
+        update_joypad(mem)  # Update joypad state
     if addr == 0xFF46:
         src = val << 8
         mem[0xFE00: 0xFE00 + 160] = mem[src:src + 160]
