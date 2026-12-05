@@ -5,6 +5,8 @@ from ppu import SHADE_TO_GREY
 
 scale = 3
 
+clock = pygame.time.Clock()
+
 KEYS_TO_BUTTONS = {
     pygame.K_RIGHT: "right",  # Right
     pygame.K_LEFT: "left",    # Left
@@ -32,6 +34,9 @@ def show_frame(window, frame):
     scaled =  pygame.transform.scale(img, window.get_size())
     window.blit(scaled, (0, 0))
     pygame.display.flip()
+    clock.tick(60)  # Limit to 60 frames per second
+    frame_rate = clock.get_fps()
+    pygame.display.set_caption(f"pBoy {frame_rate:.2f} FPS")
 
 def handle_events(mem):
     for event in pygame.event.get():
