@@ -75,7 +75,7 @@ def main():
                 mem[0xFF0F] |= 0x01
                 frame = render_background(mem)
                 render_sprites(mem, frame)
-                all_frames.append(frame_to_image(frame))
+                # all_frames.append(frame_to_image(frame))
 
                 if use_window:
                     frame = render_background(mem)
@@ -105,30 +105,20 @@ def main():
             print("Boot ROM handover complete. Restoring first 256 bytes of cartridge ROM.")
             mem[0x0000:0x0100] = first_256_bytes  
             frame = render_background(mem)
-            save_png(frame, "screens/logo.png")
+            # save_png(frame, "screens/logo.png")
             boot_rom_active = False
         prefix = "CB " if opcode == 0xCB else ""
 
 
-        # Show debug if count between x-x value
-        # if count > 2525000:
-        #     debug = True
-        #     print(count)
         if debug:
             print(f"PC: {addr:04X}, Opcode: {prefix}{display_opcode:02X}, Registers: {reg}")
         count += 1
-        # if count >= 8000000:
-        #     running = False
+
 
     frame = render_background(mem)
     render_sprites(mem, frame)
-    save_gif(all_frames, "screens/boot_to_tetris.gif")
-    save_png(frame, "screens/tetris.png")    
-    print("SERIAL OUTPUT:", "".join(serial_output))
-    print(f"Stopped after {count} instructions at PC {reg.pc:04X}")
-    print(f"Total cycles executed: {total_cycles}")
-    print(f"Registers: {reg}")
-
+    # save_gif(all_frames, "screens/boot_to_tetris.gif")
+    # save_png(frame, "screens/tetris.png")    
 
 
 if __name__ == "__main__":
