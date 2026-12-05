@@ -78,8 +78,8 @@ def main():
                 # all_frames.append(frame_to_image(frame))
 
                 if use_window:
-                    frame = render_background(mem)
-                    render_sprites(mem, frame)
+                    # frame = render_background(mem)
+                    # render_sprites(mem, frame)
                     show_frame(window, frame)
                     running = handle_events(mem)
 
@@ -104,7 +104,7 @@ def main():
         if boot_rom_active and mem[0xFF50] != 0x00:
             print("Boot ROM handover complete. Restoring first 256 bytes of cartridge ROM.")
             mem[0x0000:0x0100] = first_256_bytes  
-            frame = render_background(mem)
+            # frame = render_background(mem)
             # save_png(frame, "screens/logo.png")
             boot_rom_active = False
         prefix = "CB " if opcode == 0xCB else ""
@@ -115,7 +115,7 @@ def main():
         count += 1
 
 
-    frame = render_background(mem)
+    # frame = render_background(mem)
     render_sprites(mem, frame)
     # save_gif(all_frames, "screens/boot_to_tetris.gif")
     # save_png(frame, "screens/tetris.png")    
