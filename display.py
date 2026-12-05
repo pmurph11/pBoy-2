@@ -1,8 +1,21 @@
 import pygame
+from config import buttons, update_joypad
 from ppu import SHADE_TO_GREY
 
 
 scale = 3
+
+KEYS_TO_BUTTONS = {
+    pygame.K_RIGHT: "right",  # Right
+    pygame.K_LEFT: "left",    # Left
+    pygame.K_UP: "up",        # Up
+    pygame.K_DOWN: "down",    # Down
+
+    pygame.K_z: "a",          # A
+    pygame.K_x: "b",          # B
+    pygame.K_RETURN: "start", # Start
+    pygame.K_RSHIFT: "select" # Select
+}
 
 def open_window(width, height):
     pygame.init()
@@ -20,10 +33,20 @@ def show_frame(window, frame):
     window.blit(scaled, (0, 0))
     pygame.display.flip()
 
-def handle_events():
+def handle_events(mem):
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             return False
+
+        # Controls
+        if event.type == pygame.KEYDOWN:
+            if event.key in KEYS_TO_BUTTONS:
+                buttons[KEYS_TO_BUTTONS[event.key]] = True
+                update_joypad(mem)
+        elif event.type == pygame.KEYUP:
+            if event.key in KEYS_TO_BUTTONS:
+                buttons[KEYS_TO_BUTTONS[event.key]] = False
+                update_joypad(mem)
     return True
 
 if __name__ == "__main__":

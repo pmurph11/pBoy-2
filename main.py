@@ -81,7 +81,7 @@ def main():
                     frame = render_background(mem)
                     render_sprites(mem, frame)
                     show_frame(window, frame)
-                    running = handle_events()
+                    running = handle_events(mem)
 
 
 
@@ -117,8 +117,8 @@ def main():
         if debug:
             print(f"PC: {addr:04X}, Opcode: {prefix}{display_opcode:02X}, Registers: {reg}")
         count += 1
-        if count >= 8000000:
-            running = False
+        # if count >= 8000000:
+        #     running = False
 
     frame = render_background(mem)
     render_sprites(mem, frame)
